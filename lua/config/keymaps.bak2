@@ -1,0 +1,61 @@
+-- Mempersingkat fungsi map
+local map = vim.keymap.set
+
+-- 1. COPY, PASTE, CUT standar macOS (Cmd+C, Cmd+V, Cmd+X)
+map("v", "<D-c>", '"+y', { desc = "Copy (macOS)" })
+map("v", "<D-x>", '"+d', { desc = "Cut (macOS)" })
+map("n", "<D-v>", '"+p', { desc = "Paste (macOS)" })
+map("i", "<D-v>", '<C-r>+', { desc = "Paste di Insert Mode" })
+
+-- 2. DUPLIKASI BARIS (Option + Shift + Panah Atas/Bawah)
+-- Di macOS, tombol Option ditulis menggunakan <A-...> (Alt)
+map("n", "<A-S-Down>", ":copy .<CR>", { desc = "Duplicate Line Down" })
+map("n", "<A-S-Up>", ":copy .-1<CR>", { desc = "Duplicate Line Up" })
+map("v", "<A-S-Down>", ":'<,'>copy '><CR>", { desc = "Duplicate Selection Down" })
+
+-- 3. PINDAHKAN BARIS (Option + Panah Atas/Bawah)
+map("n", "<A-Down>", ":m .+1<CR>==", { desc = "Move Line Down" })
+map("n", "<A-Up>", ":m .-2<CR>==", { desc = "Move Line Up" })
+map("v", "<A-Down>", ":m '>+1<CR>gv=gv", { desc = "Move Selection Down" })
+map("v", "<A-Up>", ":m '<-2<CR>gv=gv", { desc = "Move Selection Up" })
+
+-- 4. SAVE FILE (Cmd + S)
+map({ "n", "i", "v" }, "<D-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
+
+-- 5. COMMENT LINE (Cmd + /)
+map({ "n", "v" }, "<D-/>", "gc", { remap = true, desc = "Toggle Comment" })
+
+-- 6. UNDO & REDO (Cmd+Z & Cmd+Y atau Cmd+Shift+Z)
+map("n", "<D-z>", "u", { desc = "Undo" })
+map("i", "<D-z>", "<Cmd>undo<CR>", { desc = "Undo" })
+map("n", "<D-S-z>", "<C-r>", { desc = "Redo" })
+
+-- Select All dengan Cmd + A di Normal, Visual, dan Insert Mode
+map({ "n", "v" }, "<D-a>", "ggVG", { desc = "Select All (macOS)" })
+map("i", "<D-a>", "<Esc>ggVG", { desc = "Select All dari Insert Mode" })
+
+
+-- 1. Mengembalikan fungsi Ctrl + ` (Backtick) untuk Buka/Tutup Terminal Aktif
+-- Menggunakan sistem Snacks.terminal bawaan LazyVim modern
+map({ "n", "t" }, "<C-`>", function()
+  Snacks.terminal.toggle(nil, { cwd = LazyVim.root() })
+end, { desc = "Toggle Terminal di Lokasi Proyek Aktif" })
+
+
+-- 2. Fitur Cmd + Enter ala VS Code (Membuat Baris Baru di Bawah Tanpa Memutus Kata)
+-- Di Normal Mode: membuat baris baru di bawah dan masuk Insert Mode
+map("n", "<D-CR>", "o", { desc = "Insert Line Below (VS Code)" })
+
+-- Di Insert Mode: keluar sebentar, buat baris baru di bawah, lalu aktifkan kursor di sana
+map("i", "<D-CR>", "<Esc>o", { desc = "Insert Line Below from Insert Mode (VS Code)" })
+
+-- 1. Membuat SESI TERMINAL BARU (Cmd + Shift + `) di lokasi proyek aktif
+map({ "n", "t" }, "<D-S-`>", function()
+  Snacks.terminal.open(nil, { cwd = LazyVim.root() })
+end, { desc = "Buka Sesi Terminal Baru (New Tab)" })
+
+-- 2. Menampilkan DAFTAR SEMUA SESI TERMINAL yang aktif untuk dipilih (Cmd + Shift + T)
+map({ "n", "t" }, "<D-S-t>", function()
+  -- Membuka daftar buffer terminal menggunakan picker bawaan LazyVim
+  Snacks.picker.buffers({ filter = { filetype = "terminal" } })
+end, { desc = "List Semua Sesi Terminal Aktif" })

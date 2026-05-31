@@ -1,0 +1,23 @@
+-- Keymaps are automatically loaded on the VeryLazy event
+-- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
+-- Add any additional keymaps here
+
+-- Ctrl + S untuk save file
+vim.keymap.set({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><ESC>", { desc = "Save File" })
+
+-- Ctrl + F untuk mencari teks (Find)
+vim.keymap.set("n", "<C-f>", "<cmd>Telescope live_grep<cr>", { desc = "Find in Files" })
+
+-- Terminal di bagian bawah layar (menggantikan float terminal bawaan)
+vim.keymap.set({ "n", "t" }, "<C-`>", function()
+  Snacks.terminal.toggle(nil, {
+    win = {
+      position = "bottom",
+      height = 0.3, -- Menggunakan 30% dari tinggi layar bawah
+    },
+  })
+end, { desc = "Toggle Bottom Terminal" })
+
+-- Shortcut alternatif jika tombol backtick (`) susah ditekan
+vim.keymap.set("n", "<leader>tb", "<cmd>split | terminal<cr>", { desc = "Terminal Bottom" })
+
